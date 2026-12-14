@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Little World ♡</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --rosa: #c9879e;
+    --rosa-claro: #f3dfe5;
+    --rosa-fondo: #f9eef0;
+    --crema: #fffaf5;
+    --marron: #604b4c;
+    --texto: #766365;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--crema);
+    color: var(--marron);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.encabezado {
+    width: 100%;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 250, 245, 0.97);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px rgba(100, 65, 75, 0.05);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--rosa);
+}
+
+.navegacion {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.navegacion a {
+    font-size: 13px;
+    color: var(--texto);
+    transition: 0.3s;
+}
+
+.navegacion a:hover,
+.navegacion a.activo {
+    color: var(--rosa);
+    font-weight: 600;
+}
+
+.menu-movil {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 25px;
+    color: var(--marron);
+    cursor: pointer;
+}
+
+.portada {
+    min-height: 650px;
+    padding: 80px 10%;
+    background:
+        radial-gradient(circle at 80% 20%, #f2dce3 0, transparent 30%),
+        linear-gradient(120deg, #fffaf5, #f8e8eb);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.contenido-portada {
+    max-width: 550px;
+    z-index: 2;
+}
+
+.etiqueta {
+    color: var(--rosa);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.portada h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(65px, 8vw, 105px);
+    line-height: 0.98;
+    margin: 25px 0 10px;
+    color: #674d54;
+}
+
+.portada h1 em {
+    color: var(--rosa);
+    font-weight: 500;
+}
+
+.subtitulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.descripcion {
+    max-width: 400px;
+    line-height: 1.9;
+    color: var(--texto);
+    font-size: 14px;
+}
+
+.botones-portada {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.boton-principal {
+    background: var(--rosa);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 30px;
+    display: inline-block;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.boton-principal:hover {
+    background: #a96881;
+    transform: translateY(-2px);
+}
+
+.boton-secundario {
+    border: 1px solid var(--rosa);
+    color: var(--rosa);
+    padding: 14px 24px;
+    border-radius: 30px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.boton-secundario:hover {
+    background: white;
+}
+
+.frase-portada {
+    margin-top: 45px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #9d777f;
+    font-size: 14px;
+}
+
+.decoracion-portada {
+    width: 330px;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* POLAROID CON FOTOGRAFÍA */
+
+.foto-polaroid {
+    background: white;
+    padding: 15px 15px 25px;
+    width: 250px;
+    transform: rotate(5deg);
+    box-shadow: 0 15px 40px rgba(100, 65, 75, 0.15);
+    transition: transform 0.4s ease;
+}
+
+.foto-polaroid:hover {
+    transform: rotate(0deg) scale(1.04);
+}
+
+.foto-polaroid img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.texto-polaroid {
+    text-align: center;
+    padding-top: 13px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+}
+
+.corazon {
+    position: absolute;
+    color: var(--rosa);
+    font-size: 35px;
+}
+
+.corazon-uno {
+    top: 10px;
+    right: 10px;
+}
+
+.corazon-dos {
+    bottom: 25px;
+    left: 5px;
+    font-size: 45px;
+}
+
+.corazon-tres {
+    top: 50%;
+    right: 0;
+}
+
+.indicador {
+    position: absolute;
+    bottom: 20px;
+    left: 10%;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #aa8790;
+}
+
+footer {
+    background: #674d54;
+    color: white;
+    padding: 40px 15px;
+    text-align: center;
+}
+
+footer h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 12px;
+    color: #f0dce2;
+    margin: 7px;
+}
+
+.copyright {
+    margin-top: 25px;
+    opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+    .encabezado {
+        padding: 17px 5%;
+        flex-wrap: wrap;
+    }
+
+    .menu-movil {
+        display: block;
+    }
+
+    .navegacion {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        padding-top: 15px;
+    }
+
+    .navegacion.activo {
+        display: flex;
+    }
+
+    .navegacion a {
+        padding: 12px;
+        border-top: 1px solid #f1e1e5;
+        font-size: 13px;
+    }
+
+    .portada {
+        flex-direction: column;
+        text-align: center;
+        padding: 65px 7% 90px;
+    }
+
+    .contenido-portada {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .decoracion-portada {
+        margin-top: 45px;
+        max-width: 100%;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<header class="encabezado">
+
+    <a href="Our Little World  Nuestro pequeño mundo.proyecto2.html" class="logo">
+        Our Little World <span>♡</span>
+    </a>
+
+    <nav class="navegacion">
+        <a href="index.html">Inicio</a>
+        <a href="cartas.html">Cartitas</a>
+    </nav>
+
+    <button class="menu-movil" id="menuMovil" aria-label="Abrir menú">
+        ☰
+    </button>
+
+</header>
+
+<main>
+
+<section class="portada">
+
+    <div class="contenido-portada">
+
+        <span class="etiqueta">♡ UN LUGAR HECHO DE RECUERDOS ♡</span>
+
+        <h1>Our Little <br><em>World</em></h1>
+
+        <p class="subtitulo">Nuestro pequeño mundo.</p>
+
+        <p class="descripcion">
+            Un lugar para guardar esos momentos que algún día querremos volver a recordar.
+        </p>
+
+        <div class="botones-portada">
+
+            <a href="El jardín de los recuerdos.html" class="boton-principal">
+                Explorar nuestro mundo ♡
+            </a>
+
+            <a href="Historias que nadie conoce.html" class="boton-secundario">
+                Compartir una historia
+            </a>
+
+        </div>
+
+        <p class="frase-portada">
+            "Los pequeños momentos también se convierten en grandes recuerdos."
+        </p>
+
+    </div>
+
+    <div class="decoracion-portada">
+
+        <div class="foto-polaroid">
+
+            <!-- CAMBIA foto-recuerdo.jpg POR EL NOMBRE DE TU FOTO -->
+
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZFyHjVhoOS8Tdx2m8aA-7BZrn3ZfWEO7QjI9C1RoYJg&s=10" alt="Nuestro recuerdo favorito">
+            <p class="texto-polaroid">A little piece of us</p>
+
+        </div>
+
+        <span class="corazon corazon-uno">♡</span>
+        <span class="corazon corazon-dos">✧</span>
+        <span class="corazon corazon-tres">♡</span>
+
+    </div>
+
+    <div class="indicador">
+        ELIGE UNA SECCIÓN ARRIBA ↑
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <h2>Our Little World ♡</h2>
+
+    <p>Un pequeño mundo, miles de recuerdos.</p>
+
+    <p class="copyright">Hecho con cariño · 2026</p>
+
+</footer>
+
+<script>
+
+const menuMovil = document.getElementById("menuMovil");
+const navegacion = document.querySelector(".navegacion");
+
+menuMovil.addEventListener("click", () => {
+
+    navegacion.classList.toggle("activo");
+
+    menuMovil.textContent = navegacion.classList.contains("activo")
+        ? "✕"
+        : "☰";
+
+});
+
+</script>
+
+</body>
+</html>
